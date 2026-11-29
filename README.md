@@ -1,13 +1,14 @@
 # docker-meetup-slack
+
 A container to post reminders about Meetup events in slack channels.
 
 Image hosted at: `ghcr.io/jchonig/meetup-slack`
 
-# Usage
+## Usage
 
-## docker
+### docker
 
-```
+```sh
 docker create \
   --name=meetup-slack \
   -e PUID=1000 \
@@ -22,7 +23,7 @@ docker create \
 
 Compatible with docker-compose v2 schemas.
 
-```
+```yaml
 ---
 version: "2"
 services:
@@ -38,9 +39,9 @@ services:
     restart: unless-stopped
 ```
 
-# Parameters
+## Parameters
 
-## Environment Variables (-e)
+### Environment Variables (-e)
 
 | Env        | Function                                |
 | ---        | --------                                |
@@ -48,65 +49,68 @@ services:
 | PGID=1000  | for GroupID - see below for explanation |
 | TZ=UTC     | Specify a timezone to use EG UTC        |
 
-## Volume Mappings (-v)
+### Volume Mappings (-v)
 
 | Volume  | Function                         |
 | ------  | --------                         |
 | /config | All the config files reside here |
 
-# Application Setup
+## Application Setup
 
-  * Environment variables can also be passed in a file named `env` in
-    the `config` directory. This file is sourced by the shell.
-  * Configure meetup-slack as follows
-    * Provide a configuartion file file(s) in config/meetup-slack.yml
-  * A state file is stored in `config/meetup_slack.db`
-  * Logs are store in `config/logs/meetup_slack.log` and automatically
-    rotated daily
+* Environment variables can also be passed in a file named `env` in
+  the `config` directory. This file is sourced by the shell.
+* Configure meetup-slack as follows
+  * Provide a configuration file in `config/meetup-slack.yml`
+* A state file is stored in `config/meetup_slack.db`
+* Logs are stored in `config/logs/meetup_slack.log` and automatically
+  rotated daily
 
-# Configuration
+## Configuration
 
-## E-mail parameters
+### E-mail parameters
 
-  + fromaddr - Address used in From: fields
-  + server - SMTP server
-  + username - Username to authenticate to server, if required
-  + passowrd - Password to authenticate to server, if required
+* `fromaddr` - Address used in From: fields
+* `server` - SMTP server
+* `username` - Username to authenticate to server, if required
+* `password` - Password to authenticate to server, if required
 
-## Notification types
+### Notification types
 
-  + week - Send on Sunday at 6:00PM
-  + tomorrow - Send day before at 6:00PM
-  + today - Sent in the morning at 8:00AM
-  + hour - Sent an hour before
-  + updated - Meeting has been updated
-  + new - Meeting was created
+* `week` - Send on Sunday at 6:00PM
+* `tomorrow` - Send day before at 6:00PM
+* `today` - Sent in the morning at 8:00AM
+* `hour` - Sent an hour before
+* `updated` - Meeting has been updated
+* `new` - Meeting was created
 
-## Meetups
+### Meetups
 
-  + name - Arbitraty name
-  + meetup - Meetup name for meetup group
-  + meetup_key - Meetup API key to authenticate
-  + slack_key - Slack API key to authenticate
-  + slack_channel - Channel to receive posts.  Meetup must be invited to this channel
-  + email - Email address to receive reminders
-  + email_types - List of notify types (see above)
+* `name` - Arbitrary name
+* `meetup` - Meetup name for meetup group
+* `meetup_key` - Meetup API key to authenticate
+* `slack_key` - Slack API key to authenticate
+* `slack_channel` - Channel to receive posts. Meetup must be invited to
+  this channel
+* `email` - Email address to receive reminders
+* `email_types` - List of notify types (see above)
 
-### MailChimp
+#### MailChimp
 
-This allowas sending e-mails via MailChimp campaigns
+This allows sending e-mails via MailChimp campaigns.
 
-  + api_key - The mailchimp API key
-  + types - A list of types (see above)
-  + template_id - API id of template to replicate
-  + template_web_id - Web id of template to replicate
-  + test_emails -A list of  E-mail to use instead of audience in test mode
-  + recipients - Identifies the audience
-    + list_id - API id of list to replicate - or -
-	+ list_web_id - Web id of template to replicate
-	+ saved_segment_id - Web/API ID of saved segement
+* `api_key` - The MailChimp API key
+* `types` - A list of types (see above)
+* `template_id` - API id of template to replicate
+* `template_web_id` - Web id of template to replicate
+* `test_emails` - A list of e-mail addresses to use instead of the
+  audience in test mode
+* `recipients` - Identifies the audience
+  * `list_id` - API id of the list - or -
+  * `list_web_id` - Web id of the list
+  * `segment_opts`
+    * `saved_segment_id` - API id of a saved segment
 
-#### Setup
+##### Setup
 
 Create a campaign with a simple HTML body with the placeholder
 `{{BODY}}` that will be replaced by the list of events.
@@ -117,11 +121,11 @@ Find the campaign ID from the URL and provide this as the
 Create an Audience and get the list ID from the URL and provide this
 as the `list_web_id`.
 
-Narrow to a Segmeent by providing the `saved_segment_id` from the URL.
+Narrow to a Segment by providing its API ID as the `saved_segment_id`.
 
 If you know the API ID's of the above, you can specify them directly.
 
-## Example
+### Example
 
 ```yaml
 ---
@@ -142,13 +146,14 @@ meetups:
   mailchimp:
     api_key: <MAILCHIMP_API_KEY>
     template_web_id: <MAILCHIMP_TEMPLATE_WEB_ID>
-    test_toaddr: user1@gmail.com
+    test_emails:
+      - user1@gmail.com
     types:
       - tomorrow
     recipients:
       list_web_id: <WEB_ID_OF_LIST>
       segment_opts:
-        saved_segment_id: <WEB_ID_OF_SEGMENT>
+        saved_segment_id: <API_ID_OF_SEGMENT>
 - name: Meetup Group Two
   meetup: Meetup-Group-Two-Community-Meetup
   meetup_key: MEETUP_KEY_TWO
@@ -160,4 +165,18 @@ meetups:
 ...
 ```
 
+## Updates and security
 
+* [Renovate](https://docs.renovatebot.com) opens pull requests for new
+  `baseimage-alpine` images (pinned by digest, so each rebuild of it is
+  a pull request) and GitHub Actions versions. CI builds those pull
+  requests but doesn't publish an image for Renovate's branches.
+* The Python requirements aren't pinned, so each build installs their
+  latest releases.
+* The weekly build only builds and pushes when the published image has
+  Alpine package updates or outdated Python packages. Run the Build and
+  Push workflow by hand with `force` to rebuild anyway.
+* A scan runs [Trivy](https://trivy.dev) daily, and after each build
+  from `main`, on the published image, and reports fixable HIGH and
+  CRITICAL vulnerabilities in the repository's Security tab. The scan
+  fails while any are found.
