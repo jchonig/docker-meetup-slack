@@ -1,4 +1,4 @@
-FROM ghcr.io/linuxserver/baseimage-alpine:3.22
+FROM lsiobase/alpine:3.24
 
 ENV \
 	TZ=America/New_York
