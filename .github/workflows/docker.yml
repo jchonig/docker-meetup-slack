@@ -45,12 +45,19 @@ jobs:
           fi
           # apk-tools 3 doesn't fetch indexes with --simulate, so update
           # first. The Python requirements are unpinned, so a rebuild
-          # picks up every release pip lists as outdated.
+          # picks up every release pip lists as outdated. The image has
+          # no pip, so install Python's bundled one in this throwaway
+          # container to list them. Each list is captured before its
+          # header is stripped, so a failing command fails the check.
           if ! output=$(docker run --rm --platform linux/amd64 --entrypoint /bin/sh "${IMAGE}" -c '
                    set -e
                    apk update -q > /dev/null
-                   apk version -l "<" | sed 1d
-                   /app/bin/pip list --outdated --disable-pip-version-check | sed 1,2d
+                   apk=$(apk version -l "<")
+                   /app/bin/python -m ensurepip > /dev/null
+                   pip=$(/app/bin/python -m pip list --outdated --exclude pip \
+                             --disable-pip-version-check)
+                   printf "%s\n" "${apk}" | sed 1d
+                   printf "%s\n" "${pip}" | sed 1,2d
                '); then
               echo "Unable to check ${IMAGE} for updates, building"
               echo "changed=true" >> "${GITHUB_OUTPUT}"

@@ -1,6 +1,5 @@
 isodate
 mailchimp-marketing
-pip
 python-dateutil
 pytz
 pyyaml
