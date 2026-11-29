@@ -17,6 +17,8 @@ RUN \
         cd /app && \
         . ./bin/activate && \
         pip install --upgrade -r /python-requirements.txt && \
+        echo "*** Remove pip, which is only needed to build ***" && \
+        pip uninstall -y pip && \
 	echo "*** Clean up build dependencies ***" && \
 	apk del --purge .build-deps && \
 	rm -rf *requirements.txt

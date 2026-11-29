@@ -172,7 +172,8 @@ meetups:
   a pull request) and GitHub Actions versions. CI builds those pull
   requests but doesn't publish an image for Renovate's branches.
 * The Python requirements aren't pinned, so each build installs their
-  latest releases.
+  latest releases. pip is removed from the image once they are
+  installed, since only the build needs it.
 * The weekly build only builds and pushes when the published image has
   Alpine package updates or outdated Python packages. Run the Build and
   Push workflow by hand with `force` to rebuild anyway.
