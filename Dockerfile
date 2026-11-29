@@ -6,6 +6,8 @@ ENV \
 COPY requirements /
 
 RUN \
+	echo "*** Upgrade base image packages ***" && \
+	apk upgrade --no-cache && \
 	echo "*** Install build dependencies ***" && \
 	apk add --no-cache --virtual .build-deps py3-pip && \
 	echo "*** Install required packages ***" && \
@@ -14,7 +16,7 @@ RUN \
         python -m venv /app && \
         cd /app && \
         . ./bin/activate && \
-        pip install -r /python-requirements.txt && \
+        pip install --upgrade -r /python-requirements.txt && \
 	echo "*** Clean up build dependencies ***" && \
 	apk del --purge .build-deps && \
 	rm -rf *requirements.txt
