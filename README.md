@@ -60,7 +60,7 @@ services:
 * Environment variables can also be passed in a file named `env` in
   the `config` directory. This file is sourced by the shell.
 * Configure meetup-slack as follows
-  * Provide a configuration file in `config/meetup-slack.yml`
+  * Provide a configuration file in `config/meetup_slack.yml`
 * A state file is stored in `config/meetup_slack.db`
 * Logs are stored in `config/logs/meetup_slack.log` and automatically
   rotated daily
@@ -168,7 +168,7 @@ meetups:
 ## Updates and security
 
 * [Renovate](https://docs.renovatebot.com) opens pull requests for new
-  `baseimage-alpine` images (pinned by digest, so each rebuild of it is
+  `lsiobase/alpine` images (pinned by digest, so each rebuild of it is
   a pull request) and GitHub Actions versions. CI builds those pull
   requests but doesn't publish an image for Renovate's branches.
 * The Python requirements aren't pinned, so each build installs their
