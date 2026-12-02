@@ -174,7 +174,7 @@ meetups:
 * The Python requirements aren't pinned, so each build installs their
   latest releases. pip is removed from the image once they are
   installed, since only the build needs it.
-* The weekly build only builds and pushes when the published image has
+* The daily build only builds and pushes when the published image has
   Alpine package updates or outdated Python packages. Run the Build and
   Push workflow by hand with `force` to rebuild anyway.
 * A scan runs [Trivy](https://trivy.dev) daily, and after each build
