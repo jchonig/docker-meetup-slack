@@ -1,4 +1,4 @@
-FROM lsiobase/alpine:3.24
+FROM lsiobase/alpine:3.24@sha256:a57dfeed7fa7f1c4ae4586fc6ec694bd8d05e5874ed6e8cb77cc245899e26b64
 
 ENV \
 	TZ=America/New_York
