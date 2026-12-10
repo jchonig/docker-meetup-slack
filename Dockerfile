@@ -3,7 +3,7 @@ FROM lsiobase/alpine:3.25@sha256:76d42714c745a8f4c6592ca6f714bb82978488f57801219
 ENV \
 	TZ=America/New_York
 
-COPY requirements /
+COPY --chmod=u=rwX,go=rX requirements /
 
 RUN \
 	echo "*** Upgrade base image packages ***" && \
@@ -23,9 +23,9 @@ RUN \
 	apk del --purge .build-deps && \
 	rm -rf *requirements.txt
 
-COPY root /
+COPY --chmod=u=rwX,go=rX root /
 
-COPY app /app
+COPY --chmod=u=rwX,go=rX app /app
 
 WORKDIR /config
 
